@@ -68,7 +68,11 @@ exports.getRegisterMetadata = async (req, res) => {
   const now = new Date();
 
   // ❗ Block early (wrong date)
-  const today = now.toISOString().split("T")[0];
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  const today = `${year}-${month}-${day}`;
+  
   if (today !== service.event_date) {
     return res.status(400).json({
       message: "Registration not open for this date",
@@ -672,5 +676,51 @@ exports.submitVolunteerRequest = async (req, res) => {
     });
   } finally {
     client.release();
+  }
+};
+
+exports.createPrayerRequest = async (req, res) => {
+  const memberId = req.user.memberId;
+  const { subject, description } = req.body;
+
+  if (!subject || !description) {
+    return res.status(400).json({ message: 'Subject and description are required' });
+  }
+
+  try {
+    const result = await pool.query(
+      `INSERT INTO prayer_requests (member_id, subject, description)
+       VALUES ($1, $2, $3)
+       RETURNING id, subject, description, status, created_at`,
+      [memberId, subject, description]
+    );
+    res.status(201).json({ 
+      message: 'Prayer request submitted successfully',
+      request: result.rows[0]
+    });
+  } catch (err) {
+    console.error('Error creating prayer request:', err);
+    res.status(500).json({ message: 'Internal server error' });
+  }
+};
+
+exports.getMemberPrayerRequests = async (req, res) => {
+  const memberId = req.user.memberId;
+
+  try {
+    const result = await pool.query(
+      `SELECT id, subject, description, status, created_at, updated_at
+       FROM prayer_requests
+       WHERE member_id = $1
+       ORDER BY created_at DESC`,
+      [memberId]
+    );
+    res.json({
+      success: true,
+      requests: result.rows
+    });
+  } catch (err) {
+    console.error('Error fetching prayer requests:', err);
+    res.status(500).json({ message: 'Internal server error' });
   }
 };

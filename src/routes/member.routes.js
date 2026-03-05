@@ -25,5 +25,8 @@ router.get('/baptism-request/status', auth, memberController.getBaptismRequestSt
 router.get('/volunteer-departments', auth, memberController.getDepartments);
 router.post('/volunteer-requests', auth, volunteerSubmitLimiter, memberController.submitVolunteerRequest);
 router.get('/volunteer-requests/status', auth, volunteerStatusLimiter, memberController.getMemberRequestStatus);
+// Prayer Request routes
+router.post('/prayer-requests', auth, memberController.createPrayerRequest);
+router.get('/prayer-requests', auth, memberController.getMemberPrayerRequests);
 
 module.exports = router;

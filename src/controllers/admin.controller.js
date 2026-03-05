@@ -63,7 +63,7 @@ exports.createService = async (req, res) => {
 
   res.json({
     serviceId,
-    qrUrl: `${process.env.BASE_URL}/api/register/metadata?token=${qrToken}`
+    qrUrl: `${process.env.BASE_URL}/api/member/register/metadata?token=${qrToken}`
   });
 };
 exports.listEvents = async (req, res) => {
@@ -108,7 +108,7 @@ exports.listEvents = async (req, res) => {
           id: s.id,
           service_code: s.service_code,
           service_time: s.service_time,
-          qrUrl: `${baseUrl}/api/register/metadata?token=${s.qr_token}`,
+          qrUrl: `${baseUrl}/api/member/register/metadata?token=${s.qr_token}`,
         };
       }
 
@@ -166,7 +166,7 @@ exports.listEventsByDate = async (req, res) => {
           id: s.id,
           service_code: s.service_code,
           service_time: s.service_time,
-          qrUrl: `${baseUrl}/api/register/metadata?token=${s.qr_token}`,
+          qrUrl: `${baseUrl}/api/member/register/metadata?token=${s.qr_token}`,
         };
       }
 
@@ -823,3 +823,119 @@ exports.updateVolunteerRequestStatus = async (req, res) => {
   }
 };
 
+exports.listPrayerRequests = async (req, res) => {
+  const churchId = req.user.churchId;
+  const { date } = req.query; // YYYY-MM-DD Optional filter
+
+  try {
+    let query = `
+      SELECT 
+        pr.id,
+        pr.subject,
+        pr.description,
+        pr.status,
+        pr.created_at,
+        pr.updated_at,
+        m.full_name AS member_name,
+        m.phone AS member_phone
+      FROM prayer_requests pr
+      JOIN members m ON pr.member_id = m.id
+      WHERE m.church_id = $1
+    `;
+    let queryParams = [churchId];
+
+    if (date) {
+      query += ` AND pr.created_at::date = $2::date`;
+      queryParams.push(date);
+    }
+
+    query += ' ORDER BY pr.created_at DESC';
+
+    const result = await pool.query(query, queryParams);
+    res.json({ requests: result.rows });
+  } catch (err) {
+    console.error('Error listing prayer requests:', err);
+    res.status(500).json({ message: 'Internal server error' });
+  }
+};
+
+exports.updatePrayerRequestStatus = async (req, res) => {
+  const churchId = req.user.churchId;
+  const { id } = req.params;
+  const { status } = req.body;
+
+  if (!status) {
+    return res.status(400).json({ message: 'Status is required' });
+  }
+
+  try {
+    // Ensure request exists and belongs to a member of the admin's church
+    const checkResult = await pool.query(
+      `SELECT pr.id FROM prayer_requests pr
+       JOIN members m ON pr.member_id = m.id
+       WHERE pr.id = $1 AND m.church_id = $2`,
+      [id, churchId]
+    );
+
+    if (checkResult.rows.length === 0) {
+      return res.status(404).json({ message: 'Prayer request not found or unauthorized' });
+    }
+
+    const updateResult = await pool.query(
+      `UPDATE prayer_requests
+       SET status = $1, updated_at = NOW()
+       WHERE id = $2
+       RETURNING id, subject, description, status, created_at, updated_at`,
+      [status, id]
+    );
+
+    res.json({ 
+      message: 'Prayer request updated',
+      request: updateResult.rows[0]
+    });
+  } catch (err) {
+    console.error('Error updating prayer request:', err);
+    res.status(500).json({ message: 'Internal server error' });
+  }
+};
+
+exports.exportPrayerRequestsCSV = async (req, res) => {
+  const churchId = req.user.churchId;
+  const { date } = req.query;
+
+  try {
+    let query = `
+      SELECT 
+        m.full_name AS "Member Name",
+        m.phone AS "Phone",
+        pr.subject AS "Subject",
+        pr.description AS "Description",
+        pr.status AS "Status",
+        to_char(pr.created_at, 'YYYY-MM-DD HH24:MI:SS') AS "Submitted At",
+        to_char(pr.updated_at, 'YYYY-MM-DD HH24:MI:SS') AS "Updated At"
+      FROM prayer_requests pr
+      JOIN members m ON pr.member_id = m.id
+      WHERE m.church_id = $1
+    `;
+    let queryParams = [churchId];
+
+    if (date) {
+      query += ` AND pr.created_at::date = $2::date`;
+      queryParams.push(date);
+    }
+
+    query += ' ORDER BY pr.created_at DESC';
+
+    const result = await pool.query(query, queryParams);
+
+    const parser = new Parser();
+    const csv = parser.parse(result.rows);
+
+    res.header('Content-Type', 'text/csv');
+    res.attachment(`prayer-requests-${date || 'all'}.csv`);
+    res.send(csv);
+  } catch (err) {
+    console.error('Error exporting prayer requests:', err);
+    res.status(500).json({ message: 'Internal server error' });
+  }
+};

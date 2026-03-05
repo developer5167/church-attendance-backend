@@ -24,4 +24,9 @@ router.get('/volunteer-requests', auth, adminVolunteerLimiter, adminController.l
 router.get('/volunteer-requests/:id', auth, adminVolunteerLimiter, adminController.getVolunteerRequestById);
 router.patch('/volunteer-requests/:id', auth, adminVolunteerLimiter, adminController.updateVolunteerRequestStatus);
 
+// Prayer request routes
+router.get('/prayer-requests', auth, adminController.listPrayerRequests);
+router.put('/prayer-requests/:id/status', auth, adminController.updatePrayerRequestStatus);
+router.get('/prayer-requests/export', auth, adminController.exportPrayerRequestsCSV);
+
 module.exports = router;

@@ -1304,3 +1304,210 @@
 2026-01-17 22:31:26.979 IST [2382] LOG:  background worker "logical replication launcher" (PID 2389) exited with exit code 1
 2026-01-17 22:31:26.979 IST [2384] LOG:  shutting down
 2026-01-17 22:31:26.990 IST [2382] LOG:  database system is shut down
+2026-01-22 12:38:49.694 IST [4901] LOG:  starting PostgreSQL 14.15 (Homebrew) on x86_64-apple-darwin23.6.0, compiled by Apple clang version 16.0.0 (clang-1600.0.26.4), 64-bit
+2026-01-22 12:38:49.697 IST [4901] LOG:  listening on IPv6 address "::1", port 5432
+2026-01-22 12:38:49.697 IST [4901] LOG:  listening on IPv4 address "127.0.0.1", port 5432
+2026-01-22 12:38:49.698 IST [4901] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5432"
+2026-01-22 12:38:49.723 IST [4902] LOG:  database system was shut down at 2026-01-21 20:08:56 IST
+2026-01-22 12:38:49.734 IST [4901] LOG:  database system is ready to accept connections
+2026-01-22 12:49:16.181 IST [6655] FATAL:  lock file "postmaster.pid" already exists
+2026-01-22 12:49:16.181 IST [6655] HINT:  Is another postmaster (PID 4901) running in data directory "/usr/local/var/postgres@14"?
+2026-01-22 12:49:19.577 IST [4901] LOG:  received fast shutdown request
+2026-01-22 12:49:19.577 IST [4901] LOG:  aborting any active transactions
+2026-01-22 12:49:19.580 IST [4901] LOG:  background worker "logical replication launcher" (PID 4908) exited with exit code 1
+2026-01-22 12:49:19.580 IST [4903] LOG:  shutting down
+2026-01-22 12:49:19.595 IST [4901] LOG:  database system is shut down
+2026-01-22 14:43:00.302 IST [14234] LOG:  starting PostgreSQL 14.15 (Homebrew) on x86_64-apple-darwin23.6.0, compiled by Apple clang version 16.0.0 (clang-1600.0.26.4), 64-bit
+2026-01-22 14:43:00.305 IST [14234] LOG:  listening on IPv6 address "::1", port 5432
+2026-01-22 14:43:00.305 IST [14234] LOG:  listening on IPv4 address "127.0.0.1", port 5432
+2026-01-22 14:43:00.306 IST [14234] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5432"
+2026-01-22 14:43:00.326 IST [14235] LOG:  database system was shut down at 2026-01-22 12:49:19 IST
+2026-01-22 14:43:00.334 IST [14234] LOG:  database system is ready to accept connections
+2026-01-22 19:09:17.490 IST [14234] LOG:  received smart shutdown request
+2026-01-22 19:09:17.492 IST [14234] LOG:  background worker "logical replication launcher" (PID 14241) exited with exit code 1
+2026-01-22 19:09:17.493 IST [14236] LOG:  shutting down
+2026-01-22 19:09:17.510 IST [14234] LOG:  database system is shut down
+2026-01-25 13:30:29.878 IST [2020] LOG:  starting PostgreSQL 14.15 (Homebrew) on x86_64-apple-darwin23.6.0, compiled by Apple clang version 16.0.0 (clang-1600.0.26.4), 64-bit
+2026-01-25 13:30:29.880 IST [2020] LOG:  listening on IPv6 address "::1", port 5432
+2026-01-25 13:30:29.880 IST [2020] LOG:  listening on IPv4 address "127.0.0.1", port 5432
+2026-01-25 13:30:29.881 IST [2020] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5432"
+2026-01-25 13:30:29.905 IST [2021] LOG:  database system was shut down at 2026-01-25 01:02:14 IST
+2026-01-25 13:30:29.921 IST [2020] LOG:  database system is ready to accept connections
+2026-01-25 13:39:08.560 IST [9241] ERROR:  update or delete on table "services" violates foreign key constraint "registrations_service_id_fkey" on table "registrations"
+2026-01-25 13:39:08.560 IST [9241] DETAIL:  Key (id)=(9176a0f4-36c1-4205-a814-e22c3d703df1) is still referenced from table "registrations".
+2026-01-25 13:39:08.560 IST [9241] STATEMENT:  delete from services
+2026-01-25 13:39:23.130 IST [9241] ERROR:  update or delete on table "members" violates foreign key constraint "baptism_requests_member_id_fkey" on table "baptism_requests"
+2026-01-25 13:39:23.130 IST [9241] DETAIL:  Key (id)=(4776ecb8-ded1-4709-82a5-f07fcfda71fb) is still referenced from table "baptism_requests".
+2026-01-25 13:39:23.130 IST [9241] STATEMENT:  delete from members
+2026-01-26 14:02:00.757 IST [13745] ERROR:  column "status" does not exist at character 82
+2026-01-26 14:02:00.757 IST [13745] STATEMENT:  
+	      SELECT id AS ad_id, title, description, media_type, media_url, created_at,status
+	      FROM ads
+	      WHERE user_id = $1 AND client_id = $2
+	      ORDER BY created_at DESC
+	      LIMIT 5
+	    
+2026-01-26 15:17:13.669 IST [2020] LOG:  received smart shutdown request
+2026-01-26 15:17:13.672 IST [2020] LOG:  background worker "logical replication launcher" (PID 2027) exited with exit code 1
+2026-01-26 15:17:13.672 IST [2022] LOG:  shutting down
+2026-01-26 15:17:13.688 IST [2020] LOG:  database system is shut down
+2026-01-30 18:32:19.217 IST [44282] LOG:  starting PostgreSQL 14.15 (Homebrew) on x86_64-apple-darwin23.6.0, compiled by Apple clang version 16.0.0 (clang-1600.0.26.4), 64-bit
+2026-01-30 18:32:19.219 IST [44282] LOG:  listening on IPv4 address "127.0.0.1", port 5432
+2026-01-30 18:32:19.219 IST [44282] LOG:  listening on IPv6 address "::1", port 5432
+2026-01-30 18:32:19.220 IST [44282] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5432"
+2026-01-30 18:32:19.243 IST [44283] LOG:  database system was shut down at 2026-01-29 20:40:04 IST
+2026-01-30 18:32:19.252 IST [44282] LOG:  database system is ready to accept connections
+2026-01-30 18:50:37.948 IST [53169] FATAL:  lock file "postmaster.pid" already exists
+2026-01-30 18:50:37.948 IST [53169] HINT:  Is another postmaster (PID 44282) running in data directory "/usr/local/var/postgres@14"?
+2026-01-30 18:50:41.987 IST [44282] LOG:  received fast shutdown request
+2026-01-30 18:50:41.988 IST [44282] LOG:  aborting any active transactions
+2026-01-30 18:50:41.992 IST [44282] LOG:  background worker "logical replication launcher" (PID 44289) exited with exit code 1
+2026-01-30 18:50:41.992 IST [44284] LOG:  shutting down
+2026-01-30 18:50:42.014 IST [44282] LOG:  database system is shut down
+2026-01-30 18:57:05.430 IST [56199] LOG:  starting PostgreSQL 14.15 (Homebrew) on x86_64-apple-darwin23.6.0, compiled by Apple clang version 16.0.0 (clang-1600.0.26.4), 64-bit
+2026-01-30 18:57:05.433 IST [56199] LOG:  listening on IPv4 address "127.0.0.1", port 5432
+2026-01-30 18:57:05.433 IST [56199] LOG:  listening on IPv6 address "::1", port 5432
+2026-01-30 18:57:05.434 IST [56199] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5432"
+2026-01-30 18:57:05.460 IST [56200] LOG:  database system was shut down at 2026-01-30 18:50:41 IST
+2026-01-30 18:57:05.468 IST [56199] LOG:  database system is ready to accept connections
+2026-01-30 21:10:46.672 IST [56199] LOG:  received smart shutdown request
+2026-01-30 21:10:46.675 IST [56199] LOG:  background worker "logical replication launcher" (PID 56206) exited with exit code 1
+2026-01-30 21:10:46.675 IST [56201] LOG:  shutting down
+2026-01-30 21:10:46.688 IST [56199] LOG:  database system is shut down
+2026-01-31 13:52:38.133 IST [35412] LOG:  starting PostgreSQL 14.15 (Homebrew) on x86_64-apple-darwin23.6.0, compiled by Apple clang version 16.0.0 (clang-1600.0.26.4), 64-bit
+2026-01-31 13:52:38.137 IST [35412] LOG:  listening on IPv6 address "::1", port 5432
+2026-01-31 13:52:38.137 IST [35412] LOG:  listening on IPv4 address "127.0.0.1", port 5432
+2026-01-31 13:52:38.138 IST [35412] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5432"
+2026-01-31 13:52:38.164 IST [35413] LOG:  database system was shut down at 2026-01-30 21:10:46 IST
+2026-01-31 13:52:38.174 IST [35412] LOG:  database system is ready to accept connections
+2026-01-31 14:16:11.192 IST [50242] ERROR:  duplicate key value violates unique constraint "registrations_member_id_service_id_key"
+2026-01-31 14:16:11.192 IST [50242] DETAIL:  Key (member_id, service_id)=(da26eeea-9d0b-4a40-b817-62bf0cc80128, 16551f6f-7078-44c7-9d39-09b24a8b1fa3) already exists.
+2026-01-31 14:16:11.192 IST [50242] STATEMENT:  INSERT INTO registrations (id, member_id, service_id, prayer_request)
+	       VALUES ($1, $2, $3, $4)
+2026-01-31 14:20:22.893 IST [35412] LOG:  received smart shutdown request
+2026-01-31 14:20:22.895 IST [35412] LOG:  background worker "logical replication launcher" (PID 35419) exited with exit code 1
+2026-01-31 14:20:22.896 IST [35414] LOG:  shutting down
+2026-01-31 14:20:22.909 IST [35412] LOG:  database system is shut down
+2026-01-31 16:06:14.503 IST [2591] LOG:  starting PostgreSQL 14.15 (Homebrew) on x86_64-apple-darwin23.6.0, compiled by Apple clang version 16.0.0 (clang-1600.0.26.4), 64-bit
+2026-01-31 16:06:14.507 IST [2591] LOG:  listening on IPv6 address "::1", port 5432
+2026-01-31 16:06:14.507 IST [2591] LOG:  listening on IPv4 address "127.0.0.1", port 5432
+2026-01-31 16:06:14.507 IST [2591] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5432"
+2026-01-31 16:06:14.537 IST [2592] LOG:  database system was shut down at 2026-01-31 14:20:22 IST
+2026-01-31 16:06:14.545 IST [2591] LOG:  database system is ready to accept connections
+2026-01-31 17:12:06.163 IST [48264] ERROR:  update or delete on table "services" violates foreign key constraint "registrations_service_id_fkey" on table "registrations"
+2026-01-31 17:12:06.163 IST [48264] DETAIL:  Key (id)=(16551f6f-7078-44c7-9d39-09b24a8b1fa3) is still referenced from table "registrations".
+2026-01-31 17:12:06.163 IST [48264] STATEMENT:  delete from services
+2026-01-31 17:12:26.045 IST [48264] ERROR:  update or delete on table "members" violates foreign key constraint "baptism_requests_member_id_fkey" on table "baptism_requests"
+2026-01-31 17:12:26.045 IST [48264] DETAIL:  Key (id)=(da26eeea-9d0b-4a40-b817-62bf0cc80128) is still referenced from table "baptism_requests".
+2026-01-31 17:12:26.045 IST [48264] STATEMENT:  delete from members
+2026-01-31 17:25:59.067 IST [58777] ERROR:  value too long for type character varying(20)
+2026-01-31 17:25:59.067 IST [58777] STATEMENT:  INSERT INTO services 
+	     (id, event_id, service_code, service_time, qr_token)
+	     VALUES ($1, $2, $3, $4, $5)
+2026-01-31 17:37:24.391 IST [65250] ERROR:  syntax error at or near "from" at character 37
+2026-01-31 17:37:24.391 IST [65250] STATEMENT:  delete from baptism_requests
+	delete from volunteer_applications
+	delete from otps
+	delete from events
+	delete from members
+	delete from services
+	delete from registrations
+	delete from volunteer_applications
+2026-01-31 17:37:34.059 IST [65250] ERROR:  update or delete on table "events" violates foreign key constraint "services_event_id_fkey" on table "services"
+2026-01-31 17:37:34.059 IST [65250] DETAIL:  Key (id)=(c7937d98-7992-42a5-98c8-eb3b68996bc2) is still referenced from table "services".
+2026-01-31 17:37:34.059 IST [65250] STATEMENT:  delete from events
+	
+2026-01-31 17:37:37.808 IST [65250] ERROR:  update or delete on table "members" violates foreign key constraint "registrations_member_id_fkey" on table "registrations"
+2026-01-31 17:37:37.808 IST [65250] DETAIL:  Key (id)=(e714db32-b77f-47f7-8ffa-a0e068c4e948) is still referenced from table "registrations".
+2026-01-31 17:37:37.808 IST [65250] STATEMENT:  delete from members
+	
+2026-01-31 17:37:40.125 IST [65250] ERROR:  update or delete on table "services" violates foreign key constraint "registrations_service_id_fkey" on table "registrations"
+2026-01-31 17:37:40.125 IST [65250] DETAIL:  Key (id)=(2a9f8662-226c-4e54-b7de-2fb70961a3ed) is still referenced from table "registrations".
+2026-01-31 17:37:40.125 IST [65250] STATEMENT:  delete from services
+	
+2026-01-31 17:58:49.935 IST [2591] LOG:  received smart shutdown request
+2026-01-31 17:58:49.937 IST [2591] LOG:  background worker "logical replication launcher" (PID 2598) exited with exit code 1
+2026-01-31 17:58:49.937 IST [2593] LOG:  shutting down
+2026-01-31 17:58:49.950 IST [2591] LOG:  database system is shut down
+2026-03-03 22:40:03.534 IST [4867] LOG:  starting PostgreSQL 14.15 (Homebrew) on x86_64-apple-darwin23.6.0, compiled by Apple clang version 16.0.0 (clang-1600.0.26.4), 64-bit
+2026-03-03 22:40:03.537 IST [4867] LOG:  listening on IPv6 address "::1", port 5432
+2026-03-03 22:40:03.537 IST [4867] LOG:  listening on IPv4 address "127.0.0.1", port 5432
+2026-03-03 22:40:03.537 IST [4867] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5432"
+2026-03-03 22:40:03.560 IST [4869] LOG:  database system was shut down at 2026-03-03 19:36:12 IST
+2026-03-03 22:40:03.570 IST [4867] LOG:  database system is ready to accept connections
+2026-03-04 00:29:09.235 IST [85782] FATAL:  lock file "postmaster.pid" already exists
+2026-03-04 00:29:09.235 IST [85782] HINT:  Is another postmaster (PID 4867) running in data directory "/usr/local/var/postgres@14"?
+2026-03-04 16:31:25.664 IST [4047] LOG:  starting PostgreSQL 14.15 (Homebrew) on x86_64-apple-darwin23.6.0, compiled by Apple clang version 16.0.0 (clang-1600.0.26.4), 64-bit
+2026-03-04 16:31:25.669 IST [4047] LOG:  listening on IPv6 address "::1", port 5432
+2026-03-04 16:31:25.669 IST [4047] LOG:  listening on IPv4 address "127.0.0.1", port 5432
+2026-03-04 16:31:25.670 IST [4047] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5432"
+2026-03-04 16:31:25.724 IST [4048] LOG:  database system was shut down at 2026-03-04 15:45:32 IST
+2026-03-04 16:31:25.758 IST [4047] LOG:  database system is ready to accept connections
+2026-03-04 17:51:29.646 IST [4053] LOG:  could not rename temporary statistics file "pg_stat_tmp/db_0.tmp" to "pg_stat_tmp/db_0.stat": No space left on device
+2026-03-04 17:51:29.719 IST [4053] LOG:  could not rename temporary statistics file "pg_stat_tmp/global.tmp" to "pg_stat_tmp/global.stat": No space left on device
+2026-03-04 17:51:39.912 IST [4052] LOG:  using stale statistics instead of current ones because stats collector is not responding
+2026-03-04 17:55:44.738 IST [4053] LOG:  could not write temporary statistics file "pg_stat_tmp/db_109931.tmp": No space left on device
+2026-03-04 17:55:44.819 IST [4053] LOG:  could not rename temporary statistics file "pg_stat_tmp/db_0.tmp" to "pg_stat_tmp/db_0.stat": No space left on device
+2026-03-04 17:55:44.925 IST [4053] LOG:  could not close temporary statistics file "pg_stat_tmp/global.tmp": No space left on device
+2026-03-04 17:55:55.045 IST [24623] LOG:  using stale statistics instead of current ones because stats collector is not responding
+2026-03-04 17:55:59.624 IST [4053] LOG:  could not open temporary statistics file "pg_stat_tmp/global.tmp": No space left on device
+2026-03-04 17:56:00.315 IST [4053] LOG:  could not open temporary statistics file "pg_stat_tmp/global.tmp": No space left on device
+2026-03-04 17:56:00.315 IST [4053] LOG:  could not open temporary statistics file "pg_stat_tmp/global.tmp": No space left on device
+2026-03-04 17:56:01.031 IST [4053] LOG:  could not open temporary statistics file "pg_stat_tmp/global.tmp": No space left on device
+2026-03-04 17:56:01.032 IST [4053] LOG:  could not open temporary statistics file "pg_stat_tmp/global.tmp": No space left on device
+2026-03-04 17:56:01.729 IST [4053] LOG:  could not open temporary statistics file "pg_stat_tmp/global.tmp": No space left on device
+2026-03-04 17:56:01.729 IST [4053] LOG:  could not open temporary statistics file "pg_stat_tmp/global.tmp": No space left on device
+2026-03-04 17:56:02.435 IST [4053] LOG:  could not open temporary statistics file "pg_stat_tmp/global.tmp": No space left on device
+2026-03-04 17:56:02.435 IST [4053] LOG:  could not open temporary statistics file "pg_stat_tmp/global.tmp": No space left on device
+2026-03-04 17:56:03.135 IST [4053] LOG:  could not open temporary statistics file "pg_stat_tmp/global.tmp": No space left on device
+2026-03-04 17:56:03.135 IST [4053] LOG:  could not open temporary statistics file "pg_stat_tmp/global.tmp": No space left on device
+2026-03-04 19:29:04.772 IST [4047] LOG:  received smart shutdown request
+2026-03-04 19:29:04.774 IST [4047] LOG:  background worker "logical replication launcher" (PID 4054) exited with exit code 1
+2026-03-04 19:29:04.774 IST [4049] LOG:  shutting down
+2026-03-04 19:29:04.786 IST [4047] LOG:  database system is shut down
+2026-03-05 09:11:50.343 IST [3750] LOG:  starting PostgreSQL 14.15 (Homebrew) on x86_64-apple-darwin23.6.0, compiled by Apple clang version 16.0.0 (clang-1600.0.26.4), 64-bit
+2026-03-05 09:11:50.346 IST [3750] LOG:  listening on IPv6 address "::1", port 5432
+2026-03-05 09:11:50.346 IST [3750] LOG:  listening on IPv4 address "127.0.0.1", port 5432
+2026-03-05 09:11:50.347 IST [3750] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5432"
+2026-03-05 09:11:50.389 IST [3752] LOG:  database system was shut down at 2026-03-04 19:29:04 IST
+2026-03-05 09:11:50.410 IST [3750] LOG:  database system is ready to accept connections
+2026-03-05 09:13:30.921 IST [4054] ERROR:  update or delete on table "events" violates foreign key constraint "services_event_id_fkey" on table "services"
+2026-03-05 09:13:30.921 IST [4054] DETAIL:  Key (id)=(79075bd2-5f02-4501-a1b1-07406d3397cc) is still referenced from table "services".
+2026-03-05 09:13:30.921 IST [4054] STATEMENT:  delete  from events
+	
+2026-03-05 09:13:49.840 IST [4054] ERROR:  update or delete on table "services" violates foreign key constraint "registrations_service_id_fkey" on table "registrations"
+2026-03-05 09:13:49.840 IST [4054] DETAIL:  Key (id)=(d0f65654-c854-4882-af12-4710306fc0c8) is still referenced from table "registrations".
+2026-03-05 09:13:49.840 IST [4054] STATEMENT:  delete  from services
+	
+2026-03-05 09:26:39.704 IST [5882] ERROR:  insert or update on table "baptism_requests" violates foreign key constraint "baptism_requests_member_id_fkey"
+2026-03-05 09:26:39.704 IST [5882] DETAIL:  Key (member_id)=(239195e6-ce3b-4883-a810-531f8147a0fd) is not present in table "members".
+2026-03-05 09:26:39.704 IST [5882] STATEMENT:  INSERT INTO baptism_requests (member_id)
+	       VALUES ($1)
+	       RETURNING id, member_id, created_at, completed_at
+2026-03-05 09:26:48.486 IST [5897] ERROR:  insert or update on table "baptism_requests" violates foreign key constraint "baptism_requests_member_id_fkey"
+2026-03-05 09:26:48.486 IST [5897] DETAIL:  Key (member_id)=(239195e6-ce3b-4883-a810-531f8147a0fd) is not present in table "members".
+2026-03-05 09:26:48.486 IST [5897] STATEMENT:  INSERT INTO baptism_requests (member_id)
+	       VALUES ($1)
+	       RETURNING id, member_id, created_at, completed_at
+2026-03-05 09:26:48.486 IST [5898] ERROR:  insert or update on table "baptism_requests" violates foreign key constraint "baptism_requests_member_id_fkey"
+2026-03-05 09:26:48.486 IST [5898] DETAIL:  Key (member_id)=(239195e6-ce3b-4883-a810-531f8147a0fd) is not present in table "members".
+2026-03-05 09:26:48.486 IST [5898] STATEMENT:  INSERT INTO baptism_requests (member_id)
+	       VALUES ($1)
+	       RETURNING id, member_id, created_at, completed_at
+2026-03-05 09:36:00.460 IST [8020] ERROR:  duplicate key value violates unique constraint "registrations_member_id_service_id_key"
+2026-03-05 09:36:00.460 IST [8020] DETAIL:  Key (member_id, service_id)=(36f5a874-93ab-4ec8-a4ad-391003c85496, d6736f11-1838-4c64-b23c-8ba5e78d7fef) already exists.
+2026-03-05 09:36:00.460 IST [8020] STATEMENT:  INSERT INTO registrations (id, member_id, service_id, prayer_request)
+	       VALUES ($1, $2, $3, $4)
+2026-03-05 13:11:01.996 IST [19785] FATAL:  lock file "postmaster.pid" already exists
+2026-03-05 13:11:01.996 IST [19785] HINT:  Is another postmaster (PID 3750) running in data directory "/usr/local/var/postgres@14"?
+2026-03-05 13:11:05.840 IST [3750] LOG:  received fast shutdown request
+2026-03-05 13:11:05.841 IST [3750] LOG:  aborting any active transactions
+2026-03-05 13:11:05.844 IST [3750] LOG:  background worker "logical replication launcher" (PID 3758) exited with exit code 1
+2026-03-05 13:11:05.844 IST [3753] LOG:  shutting down
+2026-03-05 13:11:05.857 IST [3750] LOG:  database system is shut down
+2026-03-05 13:11:07.636 IST [19949] LOG:  starting PostgreSQL 14.15 (Homebrew) on x86_64-apple-darwin23.6.0, compiled by Apple clang version 16.0.0 (clang-1600.0.26.4), 64-bit
+2026-03-05 13:11:07.641 IST [19949] LOG:  listening on IPv6 address "::1", port 5432
+2026-03-05 13:11:07.641 IST [19949] LOG:  listening on IPv4 address "127.0.0.1", port 5432
+2026-03-05 13:11:07.643 IST [19949] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5432"
+2026-03-05 13:11:07.674 IST [19950] LOG:  database system was shut down at 2026-03-05 13:11:05 IST
+2026-03-05 13:11:07.680 IST [19949] LOG:  database system is ready to accept connections
